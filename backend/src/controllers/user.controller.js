@@ -1,4 +1,4 @@
-let userModel=require("../models/userModel")
+let userModel=require("../models/user.model")
 let bcrypt=require("bcrypt");
 let jwt=require("jsonwebtoken");
 
@@ -11,7 +11,7 @@ async function registerController(req,res){
         ]
     })
     if(userData){
-        res.status(409).json({
+        return res.status(409).json({
             message:"user already present with this"+ userData.username===username?
             "username":"email"
     })}
@@ -45,11 +45,11 @@ async function loginController(req,res){
         ]
     })
     if(!data){
-        res.status(409).json("user needs to register")
+        return res.status(409).json("user needs to register")
     }
-    let passwordCorrect=bcrypt.compare(data.password,password);
+    let passwordCorrect=await bcrypt.compare(password,data.password);
     if(!passwordCorrect){
-         res.status(401).json("invalid password")
+         return res.status(401).json("invalid password")
     }
     let token=jwt.sign({
             id:data._id

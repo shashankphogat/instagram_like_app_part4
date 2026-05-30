@@ -1,5 +1,5 @@
 let express=require("express");
-let userController=require("../controllers/userControllers")
+let userController=require("../controllers/user.controller")
 
 let routes=express.Router();
 

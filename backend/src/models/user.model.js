@@ -22,6 +22,6 @@ let userSchema=mongoose.Schema({
     }
 })
 
-let userModel=mongoose.model("userModel",userSchema);
+let userModel=mongoose.model("user",userSchema);
 
 module.exports=userModel
