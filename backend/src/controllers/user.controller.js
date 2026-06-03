@@ -24,7 +24,8 @@ async function registerController(req,res){
         profileImage
     })
     let token=jwt.sign({
-        id:data._id
+        id:data._id,
+        username:data.username
     },process.env.JWT_SECRET,{
         expiresIn:"1d"
     });
@@ -52,7 +53,8 @@ async function loginController(req,res){
          return res.status(401).json("invalid password")
     }
     let token=jwt.sign({
-            id:data._id
+            id:data._id,
+            username:data.username
         },process.env.JWT_SECRET,
     {
         expiresIn:"1d"
