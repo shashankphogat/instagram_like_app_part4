@@ -44,7 +44,7 @@ async function loginController(req,res){
             {username},
             {email}
         ]
-    })
+    }).select("+password");
     if(!data){
         return res.status(409).json("user needs to register")
     }

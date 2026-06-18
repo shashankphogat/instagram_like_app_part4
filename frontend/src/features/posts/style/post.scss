@@ -1,0 +1,66 @@
+.feed_container{
+    display:flex;
+    flex-direction:column;
+    padding:1%;
+    color:white;
+}
+
+.feed{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction: column;
+    gap:10px;
+    .post{
+        max-width:500px;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        background: #5F160A;
+        padding:1rem;
+        border-radius: 0.6rem;
+        .user{
+            display:flex;
+            align-items:center;
+            gap:1%;
+            img{
+                width:2rem;
+                aspect-ratio:1/1;
+                border-radius:50%;
+            }
+        }
+        > img{
+            width:300px;
+            border-radius:0.6rem;
+        }
+    }
+}
+
+.wrapper{
+    border:2px solid transparent;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    background:conic-gradient(rgb(201, 8, 8),rgb(138, 18, 212),rgb(201, 8, 8)) border-box;
+    justify-content:center;
+}
+
+.icons{
+    display:flex;
+    justify-content: space-between;
+   
+    button{
+        background:none;
+        outline:none;
+        border:none;
+        svg{
+            width:1.3rem;
+            aspect-ratio: 1/1;
+            color:white;
+        }
+        .liked{
+        color:red;
+    }
+    }
+    
+}

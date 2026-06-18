@@ -1,6 +1,7 @@
 let ImageKit=require("@imagekit/nodejs")
 let {toFile}=require("@imagekit/nodejs")
 let postModel=require("../models/post.model")
+let likeModel=require("../models/like.model")
 
 let imagekit=new ImageKit(
     {
@@ -55,8 +56,29 @@ async function postsController(req,res){
 })
 }
 
+async function feedPostsController(req,res){
+
+    let feedPosts= await postModel.find().populate("userId").lean();
+
+    let posts=await Promise.all(feedPosts.map(async (post)=>{
+        let isLiked=await likeModel.findOne({
+            username:req.user.username,
+            postId:post._id
+        })
+        post.isLiked=Boolean(isLiked);
+        return post
+    }))
+
+
+    res.status(200).json({
+        message:"posts retreived successfully",
+        posts
+})
+}
+
 module.exports={
     createController,
     postDetailsController,
-    postsController
+    postsController,
+    feedPostsController
 }

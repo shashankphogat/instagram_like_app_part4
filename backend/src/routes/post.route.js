@@ -15,4 +15,6 @@ routes.get("/",identifyUser,postController.postsController)
 
 routes.post("/like/:postId",identifyUser,likeController.likeController)
 
+routes.get("/feedPosts",identifyUser,postController.feedPostsController)
+
 module.exports=routes;
